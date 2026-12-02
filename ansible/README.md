@@ -18,6 +18,7 @@
 | `dev_gui` | GUI dev tools: VS Code, Android Studio | `dev_gui` group |
 | `academic_gui` | Academic tools: LaTeX, Zotero | `academic_gui` group |
 | `zed` | Zed editor from the pinned GitHub release tarball | `dev_gui` (via `dev_gui`) |
+| `antigravity` | Antigravity CLI (`agy`) via Google's install script | `dev` group |
 
 ### Service Roles
 | Role | Purpose | Used By |
