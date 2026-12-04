@@ -18,6 +18,10 @@ ungrouped:
   hosts:
     www:
     nas.local:
+      # Stock sshd from sshd_alt_port_ugos, not the UGOS vendor sshd on :22:
+      # the vendor one only offers classical key exchange (no post-quantum),
+      # and its SFTP is a chrooted share view rather than the real filesystem.
+      ansible_port: 2222
     projects:
     hermes:
 academic_gui:
