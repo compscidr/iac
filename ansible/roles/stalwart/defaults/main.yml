@@ -2,8 +2,8 @@
 # Stalwart role defaults. Object names and fields: README "Verified against v0.16.27".
 
 # Renovate (Task 7) matches these two lines as a pair; keep them consecutive.
-stalwart_image: "stalwartlabs/stalwart:v1.2.2"
-stalwart_image_digest: "sha256:7e81ee9912eb3b45eee2e5b75c3c85b316162fdb88257c22a891506d19e4ffa2"
+stalwart_image: "stalwartlabs/stalwart:v1.2.3"
+stalwart_image_digest: "sha256:73444fbe4c57f17dd63eb0b602c3377d46089fc6887730e8eede34d7108d3191"
 
 # The DNS blocklists refuse queries that arrive through a shared resolver (the droplet's, or
 # any public one), so Stalwart resolves through its own recursive unbound (README "DNS
@@ -148,7 +148,7 @@ stalwart_aliases:
 
 # Bulwark Lite webmail, served by Stalwart as an Application at /webmail/. Renovate (Task 7)
 # matches the version line; the release tags have no `v`.
-stalwart_bulwark_version: "1.22.1"
+stalwart_bulwark_version: "1.22.2"
 stalwart_bulwark_url: "https://github.com/bulwarkmail/webmail/releases/download/{{ stalwart_bulwark_version }}/bulwark-lite-stalwart.zip"
 
 # Live only (not stalwart_staged): nginx-proxy serves these names from the 8080 listener,
