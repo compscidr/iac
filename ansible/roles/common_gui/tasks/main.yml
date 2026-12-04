@@ -83,6 +83,13 @@
         IdentityAgent {{ common_gui_onepassword_agent }}
         IdentitiesOnly no
 
+      # nas: the UGOS vendor sshd on :22 pins a classical-only KexAlgorithms
+      # list, which OpenSSH >= 10.1 clients warn about on every connection.
+      # The stock sshd on :2222 (sshd_alt_port_ugos) negotiates a
+      # post-quantum kex, so use it.
+      Host nas nas.local
+        Port 2222
+
       Host *
         IdentityAgent none
         IdentityFile ~/.ssh/id_rsa
