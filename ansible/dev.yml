@@ -31,3 +31,9 @@
     - vars/user.yml
   roles:
     - { role: opencode, tags: [opencode] }
+
+# Antigravity CLI (agy, Google's terminal coding agent). Alone: --tags antigravity.
+- name: Antigravity CLI
+  hosts: dev
+  roles:
+    - { role: antigravity, tags: [antigravity] }
