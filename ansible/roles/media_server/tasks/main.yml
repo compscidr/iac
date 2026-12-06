@@ -600,7 +600,7 @@
   become: true
   community.docker.docker_container:
     name: glances
-    image: nicolargo/glances:4.5.10
+    image: nicolargo/glances:5.0.0
     pull: true
     network_mode: host
     pid_mode: host
