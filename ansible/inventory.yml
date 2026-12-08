@@ -27,6 +27,7 @@ ungrouped:
 academic_gui:
   hosts:
     ubuntu-beast.local:
+    ubuntu-work-laptop.local:
 dev:
   hosts:
     jasons-macbook-air.local:
