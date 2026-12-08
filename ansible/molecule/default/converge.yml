@@ -2,7 +2,7 @@
 - name: Include common playbook
   ansible.builtin.import_playbook: ../../common.yml
 
-# Also runs the academic_gui and opencode plays (both platforms are in those groups).
+# Also runs the academic_gui, opencode and antigravity plays (both platforms are in those groups).
 - name: Include dev playbook
   ansible.builtin.import_playbook: ../../dev.yml
 

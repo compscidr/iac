@@ -1,0 +1,27 @@
+---
+# Antigravity CLI (agy), Google's terminal coding agent.
+# https://antigravity.google/docs/cli/install
+#
+# Runs as the connecting user - no `become:` - and the installer handles Linux
+# and macOS, so the same task works on every host in the `dev` group.
+#
+# No version pin: the installer only offers the latest release (it verifies the
+# download against the sha512 in Google's manifest) and agy updates itself in
+# the background afterwards. The installer is a no-op once the binary exists,
+# so `creates:` just saves the download of the script.
+#
+# Its last step, `agy install`, puts ~/.local/bin on PATH in the shell rc files.
+# ~/.bashrc is a local file, not a link into ~/dotfiles (see
+# common_cli/tasks/dotfiles.yml), so that does not dirty the dotfiles repo.
+#
+# Sign-in is interactive (run `agy` once per host); nothing to configure here.
+- name: Install the Antigravity CLI via upstream script
+  ansible.builtin.shell: |
+    set -euo pipefail
+    curl --proto '=https' --tlsv1.2 -fsSL https://antigravity.google/cli/install.sh | bash
+  args:
+    creates: "{{ ansible_facts['user_dir'] }}/.local/bin/agy"
+    executable: /bin/bash
+  tags:
+    - antigravity
+    - install
