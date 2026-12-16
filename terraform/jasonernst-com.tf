@@ -137,6 +137,14 @@ resource "digitalocean_record" "CNAME-vpn" {
   value  = "nas.jasonernst.com."
 }
 
+# The Bump dev VPN server on nas; vpn.jasonernst.com above becomes the prod one.
+resource "digitalocean_record" "CNAME-dev-vpn" {
+  domain = digitalocean_domain.default.name
+  type   = "CNAME"
+  name   = "dev.vpn"
+  value  = "nas.jasonernst.com."
+}
+
 # home.jasonernst.com -> nas (same dynamic IP, managed by dyndns container)
 #
 # A CNAME rather than a second dyndns container publishing `home` directly: the nas
