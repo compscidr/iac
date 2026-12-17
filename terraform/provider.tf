@@ -4,7 +4,7 @@ terraform {
   required_providers {
     digitalocean = {
       source  = "digitalocean/digitalocean"
-      version = "2.111.0"
+      version = "2.112.0"
     }
     onepassword = {
       source  = "1Password/onepassword"
